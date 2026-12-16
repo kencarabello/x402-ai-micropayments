@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "name": "Fintech Wave XRPL",
+  "description": "Pay-per-call XRPL reference endpoints. x402 v2 on XRPL mainnet. Pay with RLUSD, XRP, or AGENTIC. No subscriptions. No API keys. Just a wallet.",
+  "url": "https://fintechwave.ai",
+  "wallet": "rMmMt3LSDzJpxxZ6ywxzFUNbQNwH34LNpc",
+  "network": "xrpl:0",
+  "currency": "RLUSD",
+  "token": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+  "currencies": [
+    {
+      "currency": "RLUSD",
+      "asset": "524C555344000000000000000000000000000000",
+      "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De"
+    },
+    {
+      "currency": "XRP",
+      "asset": "XRP"
+    },
+    {
+      "currency": "AGENTIC",
+      "asset": "4147454E54494300000000000000000000000000",
+      "issuer": "rwUaawaWswivsrBHNNDkS7zZZHWBgUH1g"
+    }
+  ],
+  "facilitator": "https://fintechwave.ai/x402-facilitator",
+  "contact": "@FintechWave on X.com",
+  "updated": "2026-12-16",
+  "pricing_note": "Pay-per-call. Every XRPL slug at /x402-marketplace-xrpl/{slug}/data is 0.01 RLUSD. XRP and AGENTIC amounts in the HTTP 402 are the ticker equivalent of that penny at request time. Sign the amount in the accepts entry you choose. XRP is an integer number of drops. RLUSD and AGENTIC are decimal strings and need a trustline.",
+  "endpoints": [
+    {
+      "path": "/x402-marketplace",
+      "method": "GET",
+      "amount": "0",
+      "description": "Free chooser. Links the Base USDC marketplace and the XRPL marketplace. JSON with Accept: application/json or ?format=json.",
+      "mimeType": "text/html",
+      "tags": ["x402", "xrpl", "base", "catalog"]
+    },
+    {
+      "path": "/x402-marketplace-xrpl",
+      "method": "GET",
+      "amount": "0",
+      "description": "Free catalog of 50 XRPL reference endpoints, 5 categories of 10. Lists title, description, and the paid path. Does not include the paid body. JSON with Accept: application/json or ?format=json.",
+      "mimeType": "text/html",
+      "tags": ["x402", "xrpl", "rlusd", "xrp", "agentic", "catalog"]
+    },
+    {
+      "path": "/x402-marketplace-xrpl/{slug}/data",
+      "method": "GET",
+      "amount": "0.01",
+      "description": "One reference record, returned as JSON after an x402 v2 Payment on XRPL mainnet (xrpl:0, scheme exact). Replace {slug} with a catalog id (e.g. ledger-01 → https://fintechwave.ai/x402-marketplace-xrpl/ledger-01/data). The 402 offers RLUSD at 0.01, plus XRP and AGENTIC at the ticker equivalent of that penny. Send PAYMENT-SIGNATURE for the single accepts entry you chose. The facilitator is https://fintechwave.ai/x402-facilitator and only settles payments to the wallet in this file.",
+      "mimeType": "application/json",
+      "tags": ["x402", "xrpl", "rlusd", "xrp", "agentic"],
+      "example_slugs": [
+        "ledger-01",
+        "ledger-02",
+        "rails-04",
+        "rails-06",
+        "rlusd-01",
+        "rlusd-10",
+        "agentic-01",
+        "agentic-02",
+        "treasury-04",
+        "treasury-08"
+      ]
+    },
+    {
+      "path": "/x402-facilitator/supported",
+      "method": "GET",
+      "amount": "0",
+      "description": "Free. Lists the facilitator schemes. This facilitator settles scheme exact on xrpl:0. POST /x402-facilitator/verify and POST /x402-facilitator/settle take the x402 v2 body { x402Version, paymentPayload, paymentRequirements }.",
+      "mimeType": "application/json",
+      "tags": ["x402", "xrpl", "facilitator"]
+    }
+  ]
+}
