@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "name": "Fintech Wave Stellar",
+  "description": "Pay-per-call Stellar reference endpoints. x402 v2 on Stellar public mainnet. Pay with USDC. No subscriptions. No API keys. Just a wallet.",
+  "url": "https://fintechwave.ai",
+  "wallet": "GBXQPHNN6TNB7QVU24DCCUZSI6LUQGETZS7KARIW53PI5TBTP3NXM3NN",
+  "network": "stellar:pubnet",
+  "currency": "USDC",
+  "token": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+  "currencies": [
+    {
+      "currency": "USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+    }
+  ],
+  "facilitator": "https://fintechwave.ai/x402-facilitator-stellar",
+  "contact": "@FintechWave on X.com",
+  "updated": "2026-12-17",
+  "pricing_note": "Pay-per-call. Every Stellar slug at /x402-marketplace-stellar/{slug}/data is 0.01 USDC. The HTTP 402 amount is the integer 100000, which is 0.01 USDC at 7 decimals. The asset is the Soroban contract for Circle USDC. That contract and classic USDC from issuer GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN are the same USDC, and the account needs a trustline. The facilitator sponsors the XLM fee. This file lists paths and prices. It does not return paid bodies.",
+  "endpoints": [
+    {
+      "path": "/x402-marketplace",
+      "method": "GET",
+      "amount": "0",
+      "description": "Free chooser. Links the Base USDC marketplace, the XRPL marketplace, and the Stellar marketplace. JSON with Accept: application/json or ?format=json.",
+      "mimeType": "text/html",
+      "tags": ["x402", "stellar", "base", "xrpl", "catalog"]
+    },
+    {
+      "path": "/x402-marketplace-stellar",
+      "method": "GET",
+      "amount": "0",
+      "description": "Free catalog of 50 Stellar reference endpoints, 5 categories of 10. Lists title, description, and the paid path. Does not include the paid body. JSON with Accept: application/json or ?format=json.",
+      "mimeType": "text/html",
+      "tags": ["x402", "stellar", "usdc", "catalog"]
+    },
+    {
+      "path": "/x402-marketplace-stellar/{slug}/data",
+      "method": "GET",
+      "amount": "0.01",
+      "description": "One reference record, returned as JSON after an x402 v2 Payment on Stellar public mainnet (stellar:pubnet, scheme exact). Replace {slug} with a catalog id (e.g. ledger-01 → https://fintechwave.ai/x402-marketplace-stellar/ledger-01/data). The 402 offers USDC at 0.01. Send PAYMENT-SIGNATURE for that accepts entry. The facilitator is https://fintechwave.ai/x402-facilitator-stellar and only settles payments to the wallet in this file.",
+      "mimeType": "application/json",
+      "tags": ["x402", "stellar", "usdc"],
+      "example_slugs": [
+        "ledger-01",
+        "ledger-02",
+        "rails-04",
+        "rails-06",
+        "rlusd-01",
+        "rlusd-10",
+        "agentic-01",
+        "agentic-02",
+        "treasury-04",
+        "treasury-08"
+      ]
+    },
+    {
+      "path": "/x402-facilitator-stellar/supported",
+      "method": "GET",
+      "amount": "0",
+      "description": "Free. Lists the facilitator schemes. This facilitator settles scheme exact on stellar:pubnet. POST /x402-facilitator-stellar/verify and POST /x402-facilitator-stellar/settle take the x402 v2 body { x402Version, paymentPayload, paymentRequirements }.",
+      "mimeType": "application/json",
+      "tags": ["x402", "stellar", "facilitator"]
+    }
+  ]
+}
